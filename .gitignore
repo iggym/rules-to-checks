@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.rules-to-checks/
+.tmp-rtc*/
+*.tsbuildinfo

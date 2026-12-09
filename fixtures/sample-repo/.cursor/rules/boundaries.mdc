@@ -1,0 +1,8 @@
+---
+description: Workers stay off the database driver
+globs: src/workers/**
+---
+
+# Workers
+
+- `src/workers` must not import from `src/db`. Workers take a repository interface, not a driver.

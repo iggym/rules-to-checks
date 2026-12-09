@@ -1,0 +1,29 @@
+{
+  "name": "rules-to-checks",
+  "version": "0.1.0",
+  "description": "Turn agent instruction files into deterministic checks, and eval the rest.",
+  "type": "module",
+  "bin": {
+    "rtc": "./dist/src/cli.js",
+    "rules-to-checks": "./dist/src/cli.js"
+  },
+  "exports": {
+    ".": "./dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test --test-reporter spec dist/test/*.test.js",
+    "rtc": "node dist/src/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@typescript-eslint/parser": "^8.46.2",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1"
+  }
+}
