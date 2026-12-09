@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img">
+<style>@media (prefers-reduced-motion: reduce) { animate { display: none; } }</style>
+<rect x="0" y="0" width="192" height="6" fill="#6D28D9"/><rect x="192" y="0" width="192" height="6" fill="#0369A1"/><rect x="384" y="0" width="192" height="6" fill="#047857"/><rect x="576" y="0" width="192" height="6" fill="#B45309"/><rect x="768" y="0" width="192" height="6" fill="#BE123C"/>
+    <rect x="0" y="6" width="960" height="514" fill="#FFFFFF"/>
+    <text x="36" y="48" fill="#1F2328" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Most deterministic at the top</text>
+    <g>
+        <rect x="36" y="78" width="888" height="60" rx="12" fill="#6D28D9" fill-opacity="0.14" stroke="#6D28D9" stroke-width="1.75" />
+        <circle cx="64" cy="108" r="8" fill="#6D28D9"/>
+        <text x="86" y="104" fill="#1F2328" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="650">codebase-shape</text>
+        <text x="86" y="124" fill="#59636E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">ban any · delete OldClient · forbid package.json</text>
+      </g><g>
+        <rect x="36" y="150" width="888" height="60" rx="12" fill="#0369A1" fill-opacity="0.14" stroke="#0369A1" stroke-width="1.75" />
+        <circle cx="64" cy="180" r="8" fill="#0369A1"/>
+        <text x="86" y="176" fill="#1F2328" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="650">static-analysis</text>
+        <text x="86" y="196" fill="#59636E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">ESLint bans · import boundaries</text>
+      </g><g>
+        <rect x="36" y="222" width="888" height="60" rx="12" fill="#047857" fill-opacity="0.14" stroke="#047857" stroke-width="1.75" />
+        <circle cx="64" cy="252" r="8" fill="#047857"/>
+        <text x="86" y="248" fill="#1F2328" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="650">tests</text>
+        <text x="86" y="268" fill="#59636E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">a missing integration test fails</text>
+      </g><g>
+        <rect x="36" y="294" width="888" height="60" rx="12" fill="#B45309" fill-opacity="0.14" stroke="#B45309" stroke-width="1.75" />
+        <circle cx="64" cy="324" r="8" fill="#B45309"/>
+        <text x="86" y="320" fill="#1F2328" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="650">runtime</text>
+        <text x="86" y="340" fill="#59636E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">throw if amount is negative</text>
+      </g><g>
+        <rect x="36" y="366" width="888" height="60" rx="12" fill="#BE123C" fill-opacity="0.08" stroke="#BE123C" stroke-width="1.75" stroke-dasharray="7 5"/>
+        <circle cx="64" cy="396" r="8" fill="#BE123C"/>
+        <text x="86" y="392" fill="#1F2328" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="650">judgment</text>
+        <text x="86" y="412" fill="#59636E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">no check · with/without eval</text>
+      </g>
+    <rect x="36" y="444" width="888" height="52" rx="12" fill="url(#hatch)" stroke="#64748B" stroke-dasharray="4 3"/>
+    <text x="56" y="476" fill="#1F2328" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Not mechanized · the OpenTelemetry trace in the sample. Classified, and no check invented.</text>
+    <defs>
+      <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+        <rect width="8" height="8" fill="#F6F8FA"/>
+        <path d="M0 8 L8 0" stroke="#64748B" stroke-width="1"/>
+      </pattern>
+    </defs>
+</svg>

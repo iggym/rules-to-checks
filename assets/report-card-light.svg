@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img">
+<style>@media (prefers-reduced-motion: reduce) { animate { display: none; } }</style>
+<rect x="0" y="0" width="192" height="6" fill="#6D28D9"/><rect x="192" y="0" width="192" height="6" fill="#0369A1"/><rect x="384" y="0" width="192" height="6" fill="#047857"/><rect x="576" y="0" width="192" height="6" fill="#B45309"/><rect x="768" y="0" width="192" height="6" fill="#BE123C"/>
+    <rect x="0" y="6" width="960" height="424" fill="#FFFFFF"/>
+    <text x="40" y="52" fill="#59636E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">fixtures/sample-repo · 6 instruction files · 18 rules</text>
+    <text x="40" y="98" fill="#1F2328" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="42" font-weight="760">72.2%</text>
+    <text x="210" y="98" fill="#59636E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="18">enforced by a generated check</text>
+    <rect x="40" y="124" width="880" height="28" rx="8" fill="#D0D7DE"/>
+    <rect x="40" y="124" width="635" height="28" fill="#047857"/>
+    <rect x="675" y="124" width="195" height="28" fill="#BE123C"/>
+    <rect x="870" y="124" width="50" height="28" rx="0" fill="#64748B"/>
+    <rect x="912" y="124" width="8" height="28" fill="#64748B"/>
+    <text x="40" y="180" fill="#047857" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">13 checks · 72.2%</text>
+    <text x="230" y="180" fill="#BE123C" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">4 prompts · 22.2%</text>
+    <text x="430" y="180" fill="#64748B" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">1 gap · 5.6%</text>
+    <text x="640" y="180" fill="#CF222E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">13/13 examples rejected</text>
+    <text x="40" y="220" fill="#1F2328" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="650">By layer</text>
+    <text x="48" y="264" fill="#59636E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">codebase-shape</text>
+        <rect x="250" y="252" width="420" height="14" rx="7" fill="#D0D7DE"/>
+        <rect x="250" y="252" width="47" height="14" rx="7" fill="#6D28D9"/>
+        <text x="682" y="264" fill="#1F2328" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">2</text><text x="48" y="292" fill="#59636E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">static-analysis</text>
+        <rect x="250" y="280" width="420" height="14" rx="7" fill="#D0D7DE"/>
+        <rect x="250" y="280" width="210" height="14" rx="7" fill="#0369A1"/>
+        <text x="682" y="292" fill="#1F2328" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">9</text><text x="48" y="320" fill="#59636E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">tests</text>
+        <rect x="250" y="308" width="420" height="14" rx="7" fill="#D0D7DE"/>
+        <rect x="250" y="308" width="23" height="14" rx="7" fill="#047857"/>
+        <text x="682" y="320" fill="#1F2328" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">1</text><text x="48" y="348" fill="#59636E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">runtime</text>
+        <rect x="250" y="336" width="420" height="14" rx="7" fill="#D0D7DE"/>
+        <rect x="250" y="336" width="47" height="14" rx="7" fill="#B45309"/>
+        <text x="682" y="348" fill="#1F2328" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">2</text><text x="48" y="376" fill="#59636E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">judgment</text>
+        <rect x="250" y="364" width="420" height="14" rx="7" fill="#D0D7DE"/>
+        <rect x="250" y="364" width="93" height="14" rx="7" fill="#BE123C"/>
+        <text x="682" y="376" fill="#1F2328" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">4</text>
+</svg>

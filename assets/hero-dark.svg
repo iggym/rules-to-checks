@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img">
+<style>@media (prefers-reduced-motion: reduce) { animate { display: none; } }</style>
+<rect x="0" y="0" width="192" height="6" fill="#A78BFA"/><rect x="192" y="0" width="192" height="6" fill="#38BDF8"/><rect x="384" y="0" width="192" height="6" fill="#34D399"/><rect x="576" y="0" width="192" height="6" fill="#FBBF24"/><rect x="768" y="0" width="192" height="6" fill="#FB7185"/>
+    <rect x="0" y="6" width="960" height="514" fill="#0D1117"/>
+    <rect x="32" y="28" width="360" height="420" rx="18" fill="#161B22" stroke="#8B949E" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <text x="52" y="68" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">AGENTS.md</text>
+    <text x="52" y="94" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">a suggestion box</text>
+    <g>
+        <rect x="48" y="118" width="328" height="56" rx="10" fill="#0D1117" stroke="#30363D"/>
+        <g>
+    <rect x="60" y="133" width="69.19999999999999" height="26" rx="13" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1"/>
+    <text x="94.6" y="151" text-anchor="middle" fill="#38BDF8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="650">static</text>
+  </g>
+        <text x="141.2" y="152" fill="#E6EDF3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">ui not server</text>
+      </g><g>
+        <rect x="48" y="186" width="328" height="56" rx="10" fill="#0D1117" stroke="#30363D"/>
+        <g>
+    <rect x="60" y="201" width="69.19999999999999" height="26" rx="13" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1"/>
+    <text x="94.6" y="219" text-anchor="middle" fill="#38BDF8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="650">static</text>
+  </g>
+        <text x="141.2" y="220" fill="#E6EDF3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">no src/legacy</text>
+      </g><g>
+        <rect x="48" y="254" width="328" height="56" rx="10" fill="#0D1117" stroke="#30363D"/>
+        <g>
+    <rect x="60" y="269" width="64" height="26" rx="13" fill="#A78BFA" fill-opacity="0.16" stroke="#A78BFA" stroke-width="1"/>
+    <text x="92" y="287" text-anchor="middle" fill="#A78BFA" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="650">shape</text>
+  </g>
+        <text x="136" y="288" fill="#E6EDF3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">delete OldClient</text>
+      </g><g>
+        <rect x="48" y="322" width="328" height="56" rx="10" fill="#0D1117" stroke="#30363D"/>
+        <g>
+    <rect x="60" y="337" width="85.6" height="26" rx="13" fill="#FB7185" fill-opacity="0.16" stroke="#FB7185" stroke-width="1"/>
+    <text x="102.8" y="355" text-anchor="middle" fill="#FB7185" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="650">judgment</text>
+  </g>
+        <text x="157.6" y="356" fill="#E6EDF3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">tone of the copy</text>
+      </g>
+    <line x1="420" y1="230" x2="500" y2="230" stroke="#34D399" stroke-width="2" stroke-dasharray="6 5">
+      <animate attributeName="stroke-dashoffset" from="0" to="-22" dur="1.2s" repeatCount="indefinite"/>
+    </line>
+    <polygon points="500,222 516,230 500,238" fill="#34D399"/>
+    <rect x="430" y="196" width="56" height="26" rx="13" fill="#34D399"/>
+    <text x="458" y="214" text-anchor="middle" fill="#0D1117" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700">rtc</text>
+    <text x="458" y="270" text-anchor="middle" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">fails the build</text>
+    <g>
+        <rect x="590" y="78" width="330" height="74" rx="12" fill="#161B22" stroke="#38BDF8" stroke-width="1.75" />
+        <rect x="606" y="94" width="8" height="42" rx="4" fill="#38BDF8"/>
+        <text x="628" y="110" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="650">import boundary</text>
+        <text x="628" y="132" fill="#8B949E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">src/ui → src/server</text>
+      </g><g>
+        <rect x="590" y="164" width="330" height="74" rx="12" fill="#161B22" stroke="#38BDF8" stroke-width="1.75" />
+        <rect x="606" y="180" width="8" height="42" rx="4" fill="#38BDF8"/>
+        <text x="628" y="196" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="650">no-restricted-imports</text>
+        <text x="628" y="218" fill="#8B949E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">src/legacy</text>
+      </g><g>
+        <rect x="590" y="250" width="330" height="74" rx="12" fill="#161B22" stroke="#A78BFA" stroke-width="1.75" />
+        <rect x="606" y="266" width="8" height="42" rx="4" fill="#A78BFA"/>
+        <text x="628" y="282" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="650">custom rule</text>
+        <text x="628" y="304" fill="#8B949E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">ban identifier OldClient</text>
+      </g><g>
+        <rect x="590" y="336" width="330" height="74" rx="12" fill="#161B22" stroke="#FB7185" stroke-width="1.75" stroke-dasharray="6 4"/>
+        <rect x="606" y="352" width="8" height="42" rx="4" fill="#FB7185"/>
+        <text x="628" y="368" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="650">with / without eval</text>
+        <text x="628" y="390" fill="#8B949E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">same task, rule on or off</text>
+      </g>
+    <text x="36" y="492" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Solid cards fail the build. The dashed card stays a prompt, and it is eval'd.</text>
+</svg>

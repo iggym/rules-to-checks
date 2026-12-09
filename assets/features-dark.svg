@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img">
+<style>@media (prefers-reduced-motion: reduce) { animate { display: none; } }</style>
+<rect x="0" y="0" width="192" height="6" fill="#A78BFA"/><rect x="192" y="0" width="192" height="6" fill="#38BDF8"/><rect x="384" y="0" width="192" height="6" fill="#34D399"/><rect x="576" y="0" width="192" height="6" fill="#FBBF24"/><rect x="768" y="0" width="192" height="6" fill="#FB7185"/><rect x="0" y="6" width="960" height="334" fill="#0D1117"/><g>
+        <rect x="24" y="28" width="296" height="134" rx="16" fill="#161B22" stroke="#A78BFA" stroke-width="1.75" />
+        <circle cx="52" cy="64" r="8" fill="#A78BFA"/>
+        <text x="72" y="70" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Scan</text>
+        <text x="44" y="106" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Instruction files become</text>
+        <text x="44" y="128" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">individual rules.</text>
+      </g><g>
+        <rect x="336" y="28" width="296" height="134" rx="16" fill="#161B22" stroke="#38BDF8" stroke-width="1.75" />
+        <circle cx="364" cy="64" r="8" fill="#38BDF8"/>
+        <text x="384" y="70" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Classify</text>
+        <text x="356" y="106" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">The strongest layer that</text>
+        <text x="356" y="128" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">could enforce the rule.</text>
+      </g><g>
+        <rect x="648" y="28" width="296" height="134" rx="16" fill="#161B22" stroke="#34D399" stroke-width="1.75" />
+        <circle cx="676" cy="64" r="8" fill="#34D399"/>
+        <text x="696" y="70" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Generate</text>
+        <text x="668" y="106" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">ESLint, boundaries,</text>
+        <text x="668" y="128" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">path checks, asserts.</text>
+      </g><g>
+        <rect x="24" y="178" width="296" height="134" rx="16" fill="#161B22" stroke="#FBBF24" stroke-width="1.75" />
+        <circle cx="52" cy="214" r="8" fill="#FBBF24"/>
+        <text x="72" y="220" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Prove</text>
+        <text x="44" y="256" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">A failing example shows</text>
+        <text x="44" y="278" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">the check actually fires.</text>
+      </g><g>
+        <rect x="336" y="178" width="296" height="134" rx="16" fill="#161B22" stroke="#FB7185" stroke-width="1.75" stroke-dasharray="6 4"/>
+        <circle cx="364" cy="214" r="8" fill="#FB7185"/>
+        <text x="384" y="220" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Eval</text>
+        <text x="356" y="256" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">The same task, with</text>
+        <text x="356" y="278" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">the rule and without it.</text>
+      </g><g>
+        <rect x="648" y="178" width="296" height="134" rx="16" fill="#161B22" stroke="#94A3B8" stroke-width="1.75" />
+        <circle cx="676" cy="214" r="8" fill="#94A3B8"/>
+        <text x="696" y="220" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Report</text>
+        <text x="668" y="256" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Code versus prompt,</text>
+        <text x="668" y="278" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">and which lines to delete.</text>
+      </g>
+</svg>
