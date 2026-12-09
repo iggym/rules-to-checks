@@ -1,5 +1,6 @@
 import type { Classification, Layer, Rule } from "./types.js";
 import { isLayer, LAYERS } from "./types.js";
+import { plainText } from "./text.js";
 
 interface Signal {
   layer: Layer;
@@ -32,6 +33,18 @@ const SIGNALS: Signal[] = [
     reason: "The type system can make this state unrepresentable, which is stronger than a prompt.",
   },
   {
+    layer: "codebase-shape",
+    weight: 5,
+    pattern: /\b(?:no|without)\b[\s\S]{0,180}?\b(?:package\.json|node_modules|typescript|webpack|build\/transpile|node build)\b/i,
+    reason: "Banning a toolchain file or a build step is a property of the tree, not a prompt.",
+  },
+  {
+    layer: "codebase-shape",
+    weight: 5,
+    pattern: /single self-contained file/i,
+    reason: "A single-file layout is a shape the repo can check by listing files.",
+  },
+  {
     layer: "static-analysis",
     weight: 5,
     pattern: /must not import from|never import from|do not import from|don't import from/i,
@@ -51,6 +64,12 @@ const SIGNALS: Signal[] = [
   },
   {
     layer: "static-analysis",
+    weight: 5,
+    pattern: /\bno\s+`@[^`\s]+\/[^`\s]+`/i,
+    reason: "Naming a package the code must not use is an import restriction the linter can enforce.",
+  },
+  {
+    layer: "static-analysis",
     weight: 2,
     pattern: /\blint rule\b/i,
     reason: "The rule talks about a lint check, which is static analysis when that is the strongest mechanism.",
@@ -62,10 +81,22 @@ const SIGNALS: Signal[] = [
     reason: "This asks for an example of behavior. A test checks that; a prompt only hopes for it.",
   },
   {
+    layer: "tests",
+    weight: 5,
+    pattern: /\bnever\s+send\b|\bclient-side\b|\bverification suite\b|\bafter every edit\b/i,
+    reason: "This is behavior a test can show: what is sent, where code runs, or which suite must pass.",
+  },
+  {
     layer: "runtime",
     weight: 5,
     pattern: /\b(?:at runtime|invariant|throw if|in production|opentelemetry|latency budget)\b/i,
     reason: "This asks for a check while the program is running: an assertion, an invariant, or a production trace.",
+  },
+  {
+    layer: "runtime",
+    weight: 5,
+    pattern: /<\s*\d+\s*ms\b|max-age\s*=\s*\d+/i,
+    reason: "A latency budget or a cache lifetime is a runtime constraint, not a prompt.",
   },
   {
     layer: "judgment",
@@ -96,7 +127,7 @@ const SIGNALS: Signal[] = [
 const DETERMINISM = new Map<Layer, number>(LAYERS.map((layer, index) => [layer, index]));
 
 export function classifyHeuristic(rule: Rule): Classification {
-  const text = `${rule.heading}\n${rule.text}`;
+  const text = plainText(`${rule.heading}\n${rule.text}`);
   const hits = SIGNALS.filter((signal) => signal.pattern.test(text));
   if (hits.length === 0) {
     return {

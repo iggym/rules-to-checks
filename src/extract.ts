@@ -4,10 +4,12 @@ import type {
   Check,
   EslintCheck,
   Layer,
+  PathCheck,
   Rule,
   RuntimeCheck,
   TestPresenceCheck,
 } from "./types.js";
+import { plainText } from "./text.js";
 
 const BOUNDARY =
   /`?([A-Za-z0-9_@./-]+)`?\s+must not import from\s+`?([A-Za-z0-9_@./-]+)`?/i;
@@ -31,6 +33,10 @@ export function markerFor(ruleId: string): string {
 
 function marked(rule: Rule, sentence: string): string {
   return `${markerFor(rule.id)} ${sentence}`;
+}
+
+function body(rule: Rule): string {
+  return plainText(rule.text);
 }
 
 function trimToken(token: string): string {
@@ -146,7 +152,7 @@ function identifierCheck(rule: Rule, symbol: string, summary: string, why: strin
 }
 
 function extractBoundary(rule: Rule): BoundaryCheck | null {
-  const match = BOUNDARY.exec(rule.text);
+  const match = BOUNDARY.exec(body(rule));
   if (!match) return null;
   const fromDir = trimToken(match[1]);
   const toDir = trimToken(match[2]);
@@ -171,28 +177,28 @@ function extractBoundary(rule: Rule): BoundaryCheck | null {
 }
 
 function extractImportBan(rule: Rule): EslintCheck | null {
-  const match = IMPORT_BAN.exec(rule.text);
+  const match = IMPORT_BAN.exec(body(rule));
   if (!match) return null;
   const moduleName = trimToken(match[1]);
   return importCheck(rule, moduleName, [moduleName, `${moduleName}/*`, `${moduleName}/**`], `ban import ${moduleName}`);
 }
 
 function extractPackageBan(rule: Rule): EslintCheck | null {
-  const match = PACKAGE_BAN.exec(rule.text);
+  const match = PACKAGE_BAN.exec(body(rule));
   if (!match) return null;
   const moduleName = trimToken(match[1]);
   return importCheck(rule, moduleName, [], `ban package ${moduleName}`);
 }
 
 function extractCallBan(rule: Rule): EslintCheck | null {
-  const match = CALL_BAN.exec(rule.text);
+  const match = CALL_BAN.exec(body(rule));
   if (!match) return null;
   const name = match[1];
   return syntaxCheck(rule, callSelector(name), `ban call ${name}`, callExample(name));
 }
 
 function extractAny(rule: Rule): EslintCheck | null {
-  if (!ANY_BAN.test(rule.text)) return null;
+  if (!ANY_BAN.test(body(rule))) return null;
   return syntaxCheck(
     rule,
     "TSAnyKeyword",
@@ -202,14 +208,14 @@ function extractAny(rule: Rule): EslintCheck | null {
 }
 
 function extractDelete(rule: Rule): EslintCheck | null {
-  const match = DELETE_BAN.exec(rule.text);
+  const match = DELETE_BAN.exec(body(rule));
   if (!match) return null;
   const symbol = match[1];
   return identifierCheck(rule, symbol, `ban identifier ${symbol}`, `Delete \`${symbol}\`. New code must not name it.`);
 }
 
 function extractRename(rule: Rule): EslintCheck | null {
-  const match = RENAME.exec(rule.text);
+  const match = RENAME.exec(body(rule));
   if (!match) return null;
   const from = match[1];
   const to = match[2];
@@ -217,7 +223,7 @@ function extractRename(rule: Rule): EslintCheck | null {
 }
 
 function extractRuntime(rule: Rule): RuntimeCheck | null {
-  const match = RUNTIME_NEGATIVE.exec(rule.text);
+  const match = RUNTIME_NEGATIVE.exec(body(rule));
   if (!match) return null;
   const variable = match[1];
   const exportName = `assert${pascal(variable)}NonNegative`;
@@ -249,7 +255,7 @@ function testFilenamePattern(kind: string): string {
 }
 
 function extractTest(rule: Rule): TestPresenceCheck | null {
-  const match = TEST_NEED.exec(rule.text);
+  const match = TEST_NEED.exec(body(rule));
   if (!match) return null;
   const kind = match[1];
   const filenamePattern = testFilenamePattern(kind);
@@ -270,8 +276,99 @@ function extractTest(rule: Rule): TestPresenceCheck | null {
   };
 }
 
+const PROJECT_FILES = new Set([
+  "package.json",
+  "package-lock.json",
+  "pnpm-lock.yaml",
+  "yarn.lock",
+  "node_modules",
+  "tsconfig.json",
+  "vite.config.js",
+  "tailwind.config.js",
+  "webpack.config.js",
+]);
+
+const BAN_WORD = /\b(?:no|never|without|must not|do not|don't)\b/i;
+
+function backtickTokens(text: string): string[] {
+  return [...text.matchAll(/`([^`]+)`/g)]
+    .map((match) => match[1].trim())
+    .filter((token) => token.length > 0 && !token.includes(" "));
+}
+
+function pathCheck(
+  rule: Rule,
+  mode: PathCheck["mode"],
+  mechanism: PathCheck["mechanism"],
+  paths: string[],
+  summary: string,
+  exampleFiles: { filename: string; contents: string }[],
+): PathCheck {
+  return {
+    kind: "path",
+    ruleId: rule.id,
+    summary,
+    mechanism,
+    mode,
+    paths,
+    message: marked(rule, summary),
+    exampleDir: `examples/${rule.id}`,
+    exampleFiles,
+  };
+}
+
+function extractForbiddenPaths(rule: Rule): PathCheck | null {
+  const text = body(rule);
+  if (!BAN_WORD.test(text)) return null;
+  const paths = backtickTokens(text).filter((token) => PROJECT_FILES.has(token));
+  if (paths.length === 0) return null;
+  const exampleDir = `examples/${rule.id}`;
+  const sample = paths[0];
+  return pathCheck(rule, "forbid", "forbidden-path", paths, `forbid ${paths.join(", ")}`, [
+    {
+      filename: `${exampleDir}/${sample}`,
+      contents: sample.endsWith(".json") ? "{\"name\":\"forbidden\"}\n" : "forbidden\n",
+    },
+  ]);
+}
+
+function extractScopedPackage(rule: Rule): EslintCheck | null {
+  const match = /\bno\s+`(@[^`\s]+\/[^`\s]+)`/i.exec(body(rule));
+  if (!match) return null;
+  return importCheck(rule, match[1], [], `ban package ${match[1]}`);
+}
+
+function extractSingleFile(rule: Rule): PathCheck | null {
+  const match = /single self-contained file:\s*`([^`]+)`/i.exec(body(rule));
+  if (!match) return null;
+  const named = match[1].replace(/^\.\//, "");
+  const ext = path.posix.extname(named) || ".txt";
+  const extra = path.posix.join(path.posix.dirname(named), `extra${ext}`);
+  const exampleDir = `examples/${rule.id}`;
+  return pathCheck(rule, "only", "single-file", [named], `only ${named}`, [
+    { filename: `${exampleDir}/${named}`, contents: "" },
+    { filename: `${exampleDir}/${extra}`, contents: "extra\n" },
+  ]);
+}
+
+function extractRequiredCommand(rule: Rule): PathCheck | null {
+  const match = /\bnode\s+([A-Za-z0-9_./-]+\.(?:mjs|cjs|js))\b/.exec(body(rule));
+  if (!match) return null;
+  const script = match[1].replace(/^\.\//, "");
+  if (script.startsWith("/") || script.includes("..")) return null;
+  return pathCheck(rule, "require", "required-path", [script], `require ${script}`, [
+    { filename: `examples/${rule.id}/README.txt`, contents: "The required script is absent.\n" },
+  ]);
+}
+
 function extractStatic(rule: Rule): Check | null {
-  return extractBoundary(rule) ?? extractImportBan(rule) ?? extractPackageBan(rule) ?? extractCallBan(rule);
+  return (
+    extractBoundary(rule) ??
+    extractImportBan(rule) ??
+    extractPackageBan(rule) ??
+    extractScopedPackage(rule) ??
+    extractCallBan(rule)
+  );
 }
 
 /** Build one check for the layer, or null when this prototype cannot mechanize the rule. */
@@ -280,13 +377,20 @@ export function extractCheck(rule: Rule, layer: Layer): Check | null {
     case "judgment":
       return null;
     case "tests":
-      return extractTest(rule);
+      return extractTest(rule) ?? extractRequiredCommand(rule);
     case "runtime":
       return extractRuntime(rule);
     case "codebase-shape":
-      return extractDelete(rule) ?? extractRename(rule) ?? extractAny(rule) ?? extractStatic(rule);
+      return (
+        extractForbiddenPaths(rule) ??
+        extractSingleFile(rule) ??
+        extractDelete(rule) ??
+        extractRename(rule) ??
+        extractAny(rule) ??
+        extractStatic(rule)
+      );
     case "static-analysis":
-      return extractStatic(rule) ?? extractAny(rule) ?? extractDelete(rule);
+      return extractStatic(rule) ?? extractForbiddenPaths(rule) ?? extractAny(rule) ?? extractDelete(rule);
     default:
       return null;
   }

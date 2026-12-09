@@ -56,9 +56,9 @@ describe("generate", () => {
     });
   });
 
-  it("loads the emitted ESLint config and rejects the examples", () => {
+  it("loads the emitted ESLint config outside this repo and rejects the examples", () => {
     const scanned = scanTarget(fixtureRoot);
-    const outDir = fs.mkdtempSync(path.join(repoRoot, ".tmp-rtc-"));
+    const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "rtc-eslint-"));
     try {
       generateChecks({
         target: fixtureRoot,
@@ -67,16 +67,34 @@ describe("generate", () => {
         classifications: scanned.rules.map((item) => classifyHeuristic(item)),
       });
       const eslintBin = path.join(repoRoot, "node_modules", "eslint", "bin", "eslint.js");
-      const config = path.join(outDir, "checks", "eslint.config.mjs");
-      const bad = spawnSync(process.execPath, [eslintBin, "-c", config, "--no-ignore", path.join(outDir, "checks", "examples")], {
+      const checksDir = path.join(outDir, "checks");
+      const bad = spawnSync(process.execPath, [eslintBin, "-c", "eslint.config.mjs", "--no-ignore", "examples"], {
+        cwd: checksDir,
         encoding: "utf8",
       });
       assert.notEqual(bad.status, 0, bad.stdout + bad.stderr);
       assert.match(bad.stdout + bad.stderr, /\[r-/);
-      const clean = spawnSync(process.execPath, [eslintBin, "-c", config, "--no-ignore", path.join(outDir, "checks", "clean.ts")], {
+      const clean = spawnSync(process.execPath, [eslintBin, "-c", "eslint.config.mjs", "--no-ignore", "clean.ts"], {
+        cwd: checksDir,
         encoding: "utf8",
       });
       assert.equal(clean.status, 0, clean.stdout + clean.stderr);
+      const outside = fs.mkdtempSync(path.join(os.tmpdir(), "rtc-target-"));
+      fs.writeFileSync(path.join(outside, "bad.js"), 'import leftPad from "left-pad";\nexport const padded = leftPad;\n');
+      fs.writeFileSync(path.join(outside, "ok.js"), "export const value = 1;\n");
+      const config = path.join(checksDir, "eslint.config.mjs");
+      const remoteBad = spawnSync(process.execPath, [eslintBin, "-c", config, "--no-ignore", "bad.js"], {
+        cwd: outside,
+        encoding: "utf8",
+      });
+      assert.notEqual(remoteBad.status, 0, remoteBad.stdout + remoteBad.stderr);
+      assert.match(remoteBad.stdout + remoteBad.stderr, /left-pad|\[r-/);
+      const remoteOk = spawnSync(process.execPath, [eslintBin, "-c", config, "--no-ignore", "ok.js"], {
+        cwd: outside,
+        encoding: "utf8",
+      });
+      assert.equal(remoteOk.status, 0, remoteOk.stdout + remoteOk.stderr);
+      fs.rmSync(outside, { recursive: true, force: true });
     } finally {
       fs.rmSync(outDir, { recursive: true, force: true });
     }

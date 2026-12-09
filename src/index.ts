@@ -9,6 +9,7 @@ export type {
   InstructionKind,
   Layer,
   Rule,
+  PathCheck,
   RuntimeCheck,
   TestPresenceCheck,
   VerifyResult,
