@@ -8,6 +8,8 @@ const MAX_BYTES = 256_000;
 
 const NORMATIVE =
   /\b(must|should|never|always|do not|don't|avoid|forbidden|banned|required to|throw if|delete the)\b/i;
+const IMPERATIVE = /^(?:run|verify|keep|protect|cache|store)\b/i;
+const COMMAND = /^(?:node|npm|npx|pnpm|yarn)\s+\S/;
 
 export function ruleId(file: string, text: string): string {
   const hash = createHash("sha256")
@@ -96,15 +98,21 @@ export function splitInstructionFile(file: string, kind: InstructionKind, raw: s
   let paragraphStart = 1;
   let list: { startLine: number; lines: string[] } | null = null;
   let inFence = false;
+  let fenceLines: string[] = [];
 
   const shared = { file, kind, description, globs };
+
+  function isRuleParagraph(text: string): boolean {
+    const trimmed = text.trim();
+    return NORMATIVE.test(trimmed) || IMPERATIVE.test(trimmed);
+  }
 
   function flushParagraph(): void {
     if (paragraph.length === 0) return;
     const text = paragraph.join(" ");
     const line = paragraphStart;
     paragraph = [];
-    if (!NORMATIVE.test(text)) return;
+    if (!isRuleParagraph(text)) return;
     pushRule(rules, { ...shared, heading, line, text });
   }
 
@@ -120,12 +128,23 @@ export function splitInstructionFile(file: string, kind: InstructionKind, raw: s
     const line = lines[i];
     const lineNo = bodyStartLine + i;
     if (/^```/.test(line.trim())) {
-      inFence = !inFence;
+      if (!inFence) {
+        inFence = true;
+        fenceLines = [];
+        continue;
+      }
+      inFence = false;
+      const command = fenceLines.map((entry) => entry.trim()).find((entry) => COMMAND.test(entry));
+      if (command && paragraph.length > 0) paragraph.push(command);
+      fenceLines = [];
       flushParagraph();
       flushList();
       continue;
     }
-    if (inFence) continue;
+    if (inFence) {
+      fenceLines.push(line);
+      continue;
+    }
 
     const headingMatch = /^(#{1,6})\s+(.*)$/.exec(line);
     if (headingMatch) {
@@ -149,8 +168,13 @@ export function splitInstructionFile(file: string, kind: InstructionKind, raw: s
     }
 
     if (line.trim() === "") {
-      flushParagraph();
-      flushList();
+      let next = i + 1;
+      while (next < lines.length && lines[next].trim() === "") next += 1;
+      const fenceFollows = next < lines.length && /^```/.test(lines[next].trim());
+      if (!(fenceFollows && paragraph.length > 0)) {
+        flushParagraph();
+        flushList();
+      }
       continue;
     }
 

@@ -156,6 +156,11 @@ export function buildReport(input: ReportInput): Report {
   if (input.checks.some((check) => check.kind === "test-presence")) {
     nextSteps.push(`Run ${outChecks}/require-test-file.mjs in CI so a missing integration test fails the build.`);
   }
+  if (input.checks.some((check) => check.kind === "path")) {
+    nextSteps.push(
+      `Run ${outChecks}/path-check.mjs against the repo for forbidden toolchain files, required scripts, and single-file layouts.`,
+    );
+  }
   if (gaps.length > 0) {
     const listed = gaps.map((rule) => `${rule.id} (${rule.layer})`).join(", ");
     nextSteps.push(`Hand-write checks for ${gaps.length} deterministic rule${gaps.length === 1 ? "" : "s"} this prototype did not mechanize: ${listed}.`);

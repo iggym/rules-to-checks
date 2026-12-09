@@ -34,8 +34,9 @@ classify   Label each rule with the most deterministic layer that could
            RTC_LLM_BASE_URL, OPENAI_BASE_URL, RTC_LLM_MODEL, OPENAI_MODEL
            select the endpoint. --offline forces the heuristic.
 generate   Emit ESLint rules, dependency-cruiser boundary config, runtime
-           assertions, and test-presence checks, plus a failing example
-           for each. Runs the examples to prove the checks fire.
+           assertions, path checks, and test-presence checks, plus a
+           failing example for each. Runs the examples to prove the
+           checks fire.
 eval       Scaffold a with/without eval for judgment-only rules.
 report     Print the share enforced by code versus by prompt, which
            prompt rules are now redundant, and next steps.

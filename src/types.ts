@@ -43,7 +43,10 @@ export type CheckMechanism =
   | "custom-rule"
   | "import-boundary"
   | "runtime-invariant"
-  | "test-presence";
+  | "test-presence"
+  | "forbidden-path"
+  | "required-path"
+  | "single-file";
 
 interface CheckBase {
   ruleId: string;
@@ -94,7 +97,17 @@ export interface TestPresenceCheck extends CheckBase {
   exampleFiles: { filename: string; contents: string }[];
 }
 
-export type Check = EslintCheck | BoundaryCheck | RuntimeCheck | TestPresenceCheck;
+export interface PathCheck extends CheckBase {
+  kind: "path";
+  mechanism: "forbidden-path" | "required-path" | "single-file";
+  /** forbid: path must be absent. require: path must exist. only: no sibling with the same extension. */
+  mode: "forbid" | "require" | "only";
+  paths: string[];
+  exampleDir: string;
+  exampleFiles: { filename: string; contents: string }[];
+}
+
+export type Check = EslintCheck | BoundaryCheck | RuntimeCheck | TestPresenceCheck | PathCheck;
 
 export interface VerifyResult {
   ruleId: string;
