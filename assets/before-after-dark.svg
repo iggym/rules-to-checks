@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img">
+<style>@media (prefers-reduced-motion: reduce) { animate { display: none; } }</style>
+<rect x="0" y="0" width="192" height="6" fill="#A78BFA"/><rect x="192" y="0" width="192" height="6" fill="#38BDF8"/><rect x="384" y="0" width="192" height="6" fill="#34D399"/><rect x="576" y="0" width="192" height="6" fill="#FBBF24"/><rect x="768" y="0" width="192" height="6" fill="#FB7185"/>
+    <rect x="0" y="6" width="960" height="414" fill="#0D1117"/>
+    <rect x="28" y="32" width="420" height="360" rx="18" fill="#161B22" stroke="#8B949E" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <text x="52" y="72" fill="#FB7185" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">BEFORE</text>
+    <text x="52" y="104" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Prompt rule</text>
+    <text x="52" y="156" fill="#E6EDF3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">src/ui must not import</text>
+    <text x="52" y="180" fill="#E6EDF3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">from src/server</text>
+    <rect x="52" y="214" width="250" height="28" rx="8" fill="#FB7185" fill-opacity="0.14"/>
+    <text x="64" y="233" fill="#FB7185" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">costs tokens every turn</text>
+    <rect x="52" y="254" width="280" height="28" rx="8" fill="#94A3B8" fill-opacity="0.16"/>
+    <text x="64" y="273" fill="#94A3B8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">nothing fails if it is ignored</text>
+    <text x="52" y="340" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">The agent can forget it.</text>
+    <text x="52" y="364" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">The build still goes green.</text>
+    <line x1="468" y1="200" x2="512" y2="200" stroke="#34D399" stroke-width="2"/>
+    <polygon points="512,192 528,200 512,208" fill="#34D399"/>
+    <rect x="548" y="32" width="384" height="360" rx="18" fill="#161B22" stroke="#38BDF8" stroke-width="2"/>
+    <text x="572" y="72" fill="#34D399" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">AFTER</text>
+    <text x="572" y="104" fill="#E6EDF3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">Enforced check</text>
+    <text x="572" y="148" fill="#38BDF8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="650">dependency-cruiser</text>
+    <text x="572" y="180" fill="#E6EDF3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">from.path  ^src/ui</text>
+    <text x="572" y="204" fill="#E6EDF3" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">to.path    ^src/server</text>
+    <rect x="572" y="232" width="320" height="64" rx="10" fill="#0D1117" stroke="#F85149"/>
+    <text x="588" y="258" fill="#F85149" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">✗  src/ui/widget.fail.ts</text>
+    <text x="588" y="280" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="14">the failing example is rejected</text>
+    <text x="572" y="340" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">The repo fails the build</text>
+    <text x="572" y="364" fill="#8B949E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">whether or not the agent remembers.</text>
+</svg>

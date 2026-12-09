@@ -1,10 +1,28 @@
-# rules-to-checks
+<div align="center">
+  <h1>Your AGENTS.md is a suggestion box.</h1>
+  <p><code>rtc</code> reads AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions, and skills, and sorts every rule by the most deterministic way to enforce it. <strong>Each check ships with a failing example that proves it fires.</strong> Judgment rules get the same task with the rule and without it.</p>
+  <p>Inspired by <a href="https://x.com/poteto/status/2130046873268334977">Lauren Tan on pushing agent judgment into determinism</a>.</p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <img src="assets/hero-light.svg" alt="A dashed AGENTS.md card of suggestions becomes solid checks: an import boundary, a banned import, a custom rule, and a with/without eval for the judgment rule." width="100%">
+  </picture>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-A78BFA" alt="MIT license"></a>
+    <a href="package.json"><img src="https://img.shields.io/badge/node-%E2%89%A520-38BDF8" alt="Node 20 or newer"></a>
+    <a href="tsconfig.json"><img src="https://img.shields.io/badge/TypeScript-34D399" alt="TypeScript"></a>
+    <a href="#configuration"><img src="https://img.shields.io/badge/offline-no%20API%20key-FBBF24" alt="Offline mode needs no API key"></a>
+    <a href="#what-you-get"><img src="https://img.shields.io/badge/checks-ESLint%20%2B%20boundaries-FB7185" alt="Checks are ESLint and import boundaries"></a>
+  </p>
+</div>
 
-**Turn agent rules into checks the repository can fail.**
+## See it run
 
-The command is `rtc`. `rules-to-checks` is the same binary.
+Real output from `fixtures/sample-repo`: 6 instruction files, 18 rules, heuristic classifier, **13/13 failing examples rejected**.
 
-Agent instruction files rot. They spend tokens on every turn, and nothing proves an agent followed them. The fix is to push decisions out of prompts and into checks the codebase runs itself: types, lint, import boundaries, deleted APIs, tests, and runtime assertions. Only the residue that truly needs judgment stays a prompt, and that residue should be evaluated. That is the argument in [Lauren Tan's note on software factories](https://x.com/poteto/status/2130046873268334977). This tool does the mechanical half: read the instructions, sort each rule onto that ladder, emit a check when it can, and scaffold an eval when it cannot.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/demo-dark.svg">
+  <img src="assets/demo-light.svg" alt="Terminal showing rtc run on the sample repo: 72.2 percent of rules enforced by a check, 22.2 percent still prompts, 5.6 percent not mechanized, and 13 of 13 failing examples rejected." width="100%">
+</picture>
 
 ## Quickstart
 
@@ -16,59 +34,61 @@ npm run build
 npx rtc run fixtures/sample-repo --out .rules-to-checks --offline
 ```
 
-`npm test` builds and runs the suite. After the build, `npx rtc` and `npx rules-to-checks` both work in this repo.
+`npm test` is the typecheck and the suite. `npx rtc` and `npx rules-to-checks` are the same command.
 
-## Pipeline
+## Prompts ask. Checks enforce.
 
-```mermaid
-flowchart TD
-  files["AGENTS.md, CLAUDE.md, Cursor rules, Copilot instructions, skills"] --> scan
-  scan["scan: split files into rules"] --> classify
-  classify["classify: most deterministic layer, reason, confidence"]
-  classify --> gen["generate: checks and a failing example for each"]
-  classify --> ev["eval: with/without tasks for judgment rules"]
-  gen --> prove["run the examples and record what fired"]
-  prove --> report
-  ev --> report["report: code vs prompt, redundant rules, next steps"]
-```
+A rule in a prompt costs tokens every turn, and the build stays green if the agent ignores it. The same rule as a check fails the build. This one is from the sample: `` `src/ui` must not import from `src/server` ``.
 
-`run` is those five steps. Each step is also its own command and writes JSON under `--out` (default `<target>/.rules-to-checks`).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/before-after-dark.svg">
+  <img src="assets/before-after-light.svg" alt="Before: the import rule is a prompt that costs tokens and nothing fails if it is ignored. After: a dependency-cruiser boundary from src/ui to src/server, rejected by a failing example." width="100%">
+</picture>
 
 ## The ladder
 
-A rule is labeled with the earliest layer that could decide it. Ties break toward the top.
+The label is the earliest layer that could decide the rule. Ties break toward the top. A rule above judgment with no emitter is **not mechanized**. It is not quietly filed as a prompt.
 
-| Layer | The repo can enforce it by | What `rtc` emits today |
-| --- | --- | --- |
-| `codebase-shape` | Making the wrong thing unrepresentable, or deleting it | Ban on `any`. Custom rule for a deleted or renamed identifier. Forbidden toolchain files (`package.json`, `node_modules`, …). A single-file layout. |
-| `static-analysis` | Lint, banned APIs, import boundaries | `no-restricted-imports`, `no-restricted-syntax`, custom rules, and a dependency-cruiser config (`from.path` / `to.path`). |
-| `tests` | An example of the behavior | A script that fails when an integration, e2e, or snapshot test file is missing, or when a `node scripts/….mjs` command named in the rule is missing. |
-| `runtime` | An assertion while the program runs | A module that throws when a named value is negative, plus an example that passes `-1`. |
-| `judgment` | Nothing above | No check. A with/without eval task. |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ladder-dark.svg">
+  <img src="assets/ladder-light.svg" alt="Determinism ladder: codebase-shape, static-analysis, tests, runtime, then a dashed judgment rung, and a hatched not-mechanized row for the sample OpenTelemetry trace." width="100%">
+</picture>
 
-Anything that lands above `judgment` but matches no emitter is listed as **not mechanized**. It is not quietly filed as a prompt.
+| Layer | What `rtc` emits |
+| --- | --- |
+| codebase-shape | Ban on `any`. Custom rule for a deleted or renamed identifier. Forbidden toolchain files. A single-file layout. |
+| static-analysis | `no-restricted-imports`, `no-restricted-syntax`, custom rules, dependency-cruiser `from.path` / `to.path`. |
+| tests | A missing integration, e2e, or snapshot test fails. A `node` script named under the rule must exist. |
+| runtime | A module that throws when a named value is negative, and an example that passes `-1`. |
+| judgment | No check. A with/without eval task. |
 
-## Example
+## Pipeline
 
-This is `npx rtc run fixtures/sample-repo --out .rules-to-checks --offline` through Next steps. The command also prints one section per rule (layer, confidence, whether the check fired, and the reason).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
+  <img src="assets/pipeline-light.svg" alt="Pipeline: scan, then classify, then a fork into generate and eval, then prove the failing example, then report." width="100%">
+</picture>
 
-The fixture has six instruction files and 18 rules. **72.2%** get a check, **22.2%** stay prompts, **5.6%** are deterministic and not yet mechanized. All 13 failing examples were rejected, and a clean sample was not.
+`run` is the whole path. Each step is also its own command and writes JSON under `--out`.
+
+## The sample, as a score
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/report-card-dark.svg">
+  <img src="assets/report-card-light.svg" alt="Report card for the sample repo: 72.2 percent checks, 22.2 percent prompts, 5.6 percent not mechanized, 13 of 13 failing examples rejected. Layer counts are 2, 9, 1, 2, and 4." width="100%">
+</picture>
 
 <details>
-<summary>Report</summary>
+<summary>Full report from that run</summary>
+
+This is the summary `rtc` printed. The command also prints one section per rule.
 
 # rules-to-checks report
-
-Agent instructions work better when the codebase enforces them. This run separates rules a tool can decide from rules that still need judgment.
 
 Target: `fixtures/sample-repo`
 Instruction files: 6
 Rules: 18
 Classifier: heuristic
-
-- Offline mode. Used the heuristic classifier.
-
-## Share
 
 **72.2%** of rules have a generated check. **22.2%** stay prompts. **5.6%** look deterministic, but this prototype did not emit a check.
 
@@ -77,95 +97,33 @@ Classifier: heuristic
 | Enforced by a generated check | 13 | 72.2% |
 | Still a prompt (judgment only) | 4 | 22.2% |
 | Deterministic, but no check emitted yet | 1 | 5.6% |
-| **Total** | **18** | |
 
-Once a check exists, the instruction-file copy is redundant: the repo enforces the rule whether or not the agent remembers it.
-
-## By layer
-
-Layers are ordered from most deterministic to least. A rule is labeled with the strongest mechanism that could enforce it.
-
-| Layer | Rules | Share | Enforced |
-| --- | ---: | ---: | ---: |
-| codebase-shape | 2 | 11.1% | 2 |
-| static-analysis | 9 | 50.0% | 9 |
-| tests | 1 | 5.6% | 1 |
-| runtime | 2 | 11.1% | 1 |
-| judgment | 4 | 22.2% | 0 |
-
-## Redundant in the prompt
-
-These rules now have a deterministic check. Delete them from the instruction file when you adopt the check.
-
-| Rule | File | Check |
-| --- | --- | --- |
-| `r-38f0a000` | .cursor/rules/boundaries.mdc:8 | import boundary src/workers → src/db |
-| `r-badb7bf1` | .cursorrules:1 | ban package left-pad |
-| `r-6fbd4cd4` | .github/copilot-instructions.md:3 | ban call execSync |
-| `r-ba327885` | AGENTS.md:7 | import boundary src/ui → src/server |
-| `r-654858cd` | AGENTS.md:8 | import boundary src/billing → src/ui |
-| `r-f1dc9a94` | AGENTS.md:9 | ban import src/legacy |
-| `r-bceaa375` | AGENTS.md:14 | ban call legacyFetch |
-| `r-91c37e1b` | AGENTS.md:15 | ban call eval |
-| `r-8eed6ab4` | AGENTS.md:16 | ban identifier OldClient |
-| `r-ddbfce25` | AGENTS.md:20 | ban any |
-| `r-c517ecd8` | AGENTS.md:24 | require an integration test |
-| `r-4648d6d5` | AGENTS.md:28 | runtime assert amount >= 0 |
-| `r-72df9abe` | CLAUDE.md:3 | ban call console.log |
-
-## Judgment rules to eval
-
-No type, lint rule, test, or runtime assertion can decide these. They stay prompts, and the eval scaffold runs the same task with and without the rule.
-
-| Rule | File | Text |
-| --- | --- | --- |
-| `r-7c1ed18a` | AGENTS.md:33 | When a change touches user-facing copy, prefer the wording a support agent would say ou… |
-| `r-de2d9ff4` | AGENTS.md:34 | During code review, flag a module that has collapsed into a shallow wrapper and suggest… |
-| `r-48877c96` | skills/review/SKILL.md:10 | Explain the tradeoff in a short paragraph before changing a public API. The explanation… |
-| `r-e02ee288` | skills/review/SKILL.md:14 | Choose the name a reader of the call site would expect. Naming taste stays a prompt; no… |
-
-## Not mechanized yet
-
-| Rule | Layer | Text |
-| --- | --- | --- |
-| `r-dd700dce` | runtime | Record an OpenTelemetry trace when order checkout exceeds the latency budget in product… |
-
-## Check proof
+| Layer | Rules | Enforced |
+| --- | ---: | ---: |
+| codebase-shape | 2 | 2 |
+| static-analysis | 9 | 9 |
+| tests | 1 | 1 |
+| runtime | 2 | 1 |
+| judgment | 4 | 0 |
 
 13/13 failing examples were rejected. Clean sample: passed.
 
-## Next steps
-
-1. Delete 13 redundant rules from .cursor/rules/boundaries.mdc, .cursorrules, .github/copilot-instructions.md, AGENTS.md, CLAUDE.md. A check now enforces each one, so the prompt copy only spends tokens.
-2. Add the generated ESLint config to CI: npx eslint -c .rules-to-checks/checks/eslint.config.mjs src
-3. Run dependency-cruiser with .rules-to-checks/checks/dependency-cruiser.config.json, or keep the built-in check, which evaluates from.path and to.path.
-4. Call the generated assertions in .rules-to-checks/checks/runtime from the real code path they describe.
-5. Run .rules-to-checks/checks/require-test-file.mjs in CI so a missing integration test fails the build.
-6. Hand-write checks for 1 deterministic rule this prototype did not mechanize: r-dd700dce (runtime).
-7. Eval 4 judgment-only rules. Set RTC_HARNESS_COMMAND and run: node .rules-to-checks/evals/runner.mjs
-8. Re-run without --offline and with RTC_LLM_API_KEY or OPENAI_API_KEY so a model can second-guess ambiguous rules. RTC_LLM_BASE_URL and RTC_LLM_MODEL select an OpenAI-compatible endpoint.
+The one gap is the sample's OpenTelemetry trace. It is classified as runtime, and no check was invented for it.
 
 </details>
 
-### A private worker repo
+## What you get
 
-`rtc run --offline` against a private zero-build Cloudflare Worker repo found one instruction file, `AGENTS.md`, and no Cursor rules, Copilot instructions, Claude file, or skills. Sixteen rules.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/features-dark.svg">
+  <img src="assets/features-light.svg" alt="Six capabilities: Scan, Classify, Generate, Prove with a failing example, Eval with and without the rule, and Report." width="100%">
+</picture>
 
-| | Rules | Share |
-| --- | ---: | ---: |
-| Enforced by a generated check | 4 | 25.0% |
-| Still a prompt | 7 | 43.8% |
-| Deterministic, no check emitted | 5 | 31.3% |
+> [!TIP]
+> On a private zero-build worker repo, the same tool found one `AGENTS.md` and 16 rules. Four became checks. The forbid-toolchain and require-script checks passed on that tree. ESLint, using the generated config, was clean on the worker and the plain scripts. The single-file check **failed**, because `public/` had more HTML pages than the rule allowed. The HTML page itself was not linted. No API key was set, so that run was the heuristic only.
 
-The four checks are: forbid `package.json` / the lockfile / `node_modules`, allow only `public/index.html`, ban one scoped package named in the rule, and require `scripts/verify.mjs`. Run on that tree:
-
-- The toolchain files are absent, so the forbid check passes. The verify script is present, so the require check passes.
-- ESLint, using the generated config, reports no problems on the worker and the plain `.js` scripts. `public/index.html` is ignored: the config does not match HTML, so script inside the page is not linted.
-- The single-file check fails. `public/` also contains other HTML pages, so the rule and the tree disagree.
-
-No API key was available, so there is no model pass on that repo. The heuristic is what produced the table. Seven rules (storage policy, webhook verification, and similar) stayed low-confidence judgment. Five were classified and not mechanized, including a CPU budget and a cache lifetime.
-
-## Commands
+<details>
+<summary>Commands and flags</summary>
 
 ```text
 rtc scan      [target] [--out dir]
@@ -176,18 +134,23 @@ rtc report    [target] [--out dir] [--offline] [--json]
 rtc run       [target] [--out dir] [--offline] [--json]
 ```
 
-`target` defaults to the current directory. `--out` defaults to `<target>/.rules-to-checks`. `-h` prints the same summary.
+`target` defaults to the current directory. `--out` defaults to `<target>/.rules-to-checks`.
 
 | Flag | Effect |
 | --- | --- |
 | `--out <dir>` | Where rules, checks, evals, and the report are written. |
 | `--offline` | Never call a model, even if a key is set. |
-| `--json` | `report` and `run` print the report JSON to stdout instead of markdown. |
+| `--json` | `report` and `run` print the report JSON instead of markdown. |
 | `-h`, `--help` | Usage. Exit 0. No command exits 1 and prints usage. |
 
 `scan` reads `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.cursor/rules/**`, `.github/copilot-instructions.md`, and `skills/**/SKILL.md`. Top-level bullets are rules. An indented bullet stays on its parent. A paragraph is a rule when it is normative (`must`, `never`, `do not`, …) or starts with `run`, `verify`, `keep`, `protect`, `cache`, or `store`. A fenced `node`, `npm`, `npx`, `pnpm`, or `yarn` command directly under that paragraph is part of the rule. Other fences are ignored. Walks skip `node_modules`, `.git`, `dist`, `coverage`, `build`, `.next`, `.turbo`, and `.rules-to-checks`.
 
-## Configuration
+</details>
+
+<a id="configuration"></a>
+
+<details>
+<summary>Configuration</summary>
 
 No config file. The model client is OpenAI-compatible HTTP.
 
@@ -199,7 +162,7 @@ No config file. The model client is OpenAI-compatible HTTP.
 
 `--offline`, or a missing key, uses the built-in heuristic and does not open a socket. A failed request, or a row with an unknown layer, falls back to the heuristic for the rules it could not use. The report says which classifier ran.
 
-To plug in another client, pass a `ClassifierProvider` to `classifyRules`:
+Pass a `ClassifierProvider` to `classifyRules` to use another client:
 
 ```ts
 interface ClassifierProvider {
@@ -209,18 +172,19 @@ interface ClassifierProvider {
 }
 ```
 
-The eval runner is separate. It shells out to commands you set:
+The eval runner shells out to commands you set. `instructions` is the rule text on the `with` arm and empty on the `without` arm. With no harness, the runner prints the task count and exits 0.
 
 | Variable | Stdin | Stdout |
 | --- | --- | --- |
 | `RTC_HARNESS_COMMAND` | `{ "arm": "with" \| "without", "ruleId", "task", "instructions", "rubric" }` | `{ "output": "..." }` |
 | `RTC_COMPARATOR_COMMAND` | `{ "ruleId", "task", "rubric", "withOutput", "withoutOutput" }` | `{ "winner": "with" \| "without" \| "tie", "notes" }` |
 
-`instructions` is the rule text on the `with` arm and `""` on the `without` arm. With no harness command, the runner prints the task count and exits 0.
+</details>
 
-## Extending it
+<details>
+<summary>Extending it</summary>
 
-**Another language.** `generateChecks` takes an `ecosystems` list. The built-in one is JavaScript and TypeScript. If none of the list matches the repo, JavaScript is used and the report says so.
+`generateChecks` takes an `ecosystems` list. JavaScript and TypeScript are built in. If nothing matches, JavaScript is used and the report says so.
 
 ```ts
 interface Ecosystem {
@@ -230,11 +194,11 @@ interface Ecosystem {
 }
 ```
 
-`enforce` returns one check or `null`. A check is an ESLint ban, an import boundary, a runtime assertion, a test-file requirement, or a path check (`forbid`, `require`, or `only`). Each one carries a failing example. The writer and the verifier already know those kinds.
+`enforce` returns one check or `null`. A check is an ESLint ban, an import boundary, a runtime assertion, a test-file requirement, or a path check (`forbid`, `require`, or `only`). Each one carries a failing example.
 
-**Another pattern.** Classification lives in the signal list in `src/classify.ts`. Emission lives in `src/extract.ts`. A new phrase needs both, or it will be labeled and then show up under "not mechanized." Add a regression next to `test/vanilla-worker.test.ts`.
+Classification lives in `src/classify.ts`. Emission lives in `src/extract.ts`. A new phrase needs both, or it is labeled and then listed as not mechanized. Add a regression next to `test/vanilla-worker.test.ts`.
 
-The emitters today recognize, roughly:
+The emitters recognize, roughly:
 
 - `` `src/ui` must not import from `src/server` ``
 - `` never import from `src/legacy` ``, `` never add the package `left-pad` ``, `` no `@scope/pkg` ``
@@ -249,25 +213,33 @@ The emitters today recognize, roughly:
 
 Bold and italic markers are stripped before matching, so `**NO**` and `**NEVER**` count.
 
-## What it does not do
+</details>
+
+<details>
+<summary>What it does not do</summary>
 
 - It does not edit the target repo, and it does not delete the prompt lines for you.
 - It does not prove a check against the target tree unless you run the generated files yourself. `rtc` proves them on the failing examples it writes.
-- ESLint config `files` are `js` / `ts` and friends. A script inside an HTML file is not linted.
-- Import boundaries are only `forbidden[].from.path` and `to.path`. The JSON is something dependency-cruiser can load; the built-in checker evaluates that subset.
+- ESLint `files` are JavaScript and TypeScript. A script inside an HTML file is not linted.
+- Import boundaries are `forbidden[].from.path` and `to.path`. The JSON loads in dependency-cruiser. The built-in checker evaluates that subset.
 - Path checks look at presence and at sibling files of the same extension. They do not read the file.
-- The runtime emitter knows "throw if `name` is negative" and not latency budgets or cache headers. Those are classified and left as gaps.
-- The heuristic is a phrase list. A rule it does not recognize becomes low-confidence judgment, even when a person would call it a test.
+- The runtime emitter knows "throw if `name` is negative", not latency budgets or cache headers. Those are classified and left as gaps.
+- The heuristic is a phrase list. A rule it does not recognize becomes low-confidence judgment.
 - The eval runner does not include a model. You bring the harness.
 - There is no published package and no CI config in this repo.
 
-## Roadmap
+</details>
 
-- Run the generated checks on the target tree and put that result in the report, next to the failing-example proof.
+<details>
+<summary>Roadmap</summary>
+
+- Run the generated checks on the target tree and put that next to the failing-example proof.
 - Pull `<script>` out of HTML before linting.
 - More runtime shapes: latency budgets, `max-age`, and allowlists.
-- Ecosystems beyond JavaScript, starting from the `Ecosystem` interface above.
-- Keep LLM classifications when the same rules are scanned again, so `generate` does not call the model twice.
+- Ecosystems beyond JavaScript.
+- Keep LLM classifications so `generate` does not call the model twice.
+
+</details>
 
 ## Contributing
 
@@ -275,7 +247,7 @@ Bold and italic markers are stripped before matching, so `**NO**` and `**NEVER**
 npm test
 ```
 
-That is the typecheck and the node:test suite, including an end-to-end `rtc run` on `fixtures/sample-repo` and a vanilla-worker fixture for bold bans, scoped packages, single-file rules, and fenced commands. Add a failing test for a phrase the tool mishandles before changing the matcher.
+Add a failing test for a phrase the tool mishandles before changing the matcher.
 
 ## License
 

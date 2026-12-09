@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img">
+<style>@media (prefers-reduced-motion: reduce) { animate { display: none; } }</style>
+<rect x="0" y="0" width="192" height="6" fill="#6D28D9"/><rect x="192" y="0" width="192" height="6" fill="#0369A1"/><rect x="384" y="0" width="192" height="6" fill="#047857"/><rect x="576" y="0" width="192" height="6" fill="#B45309"/><rect x="768" y="0" width="192" height="6" fill="#BE123C"/>
+    <rect x="0" y="6" width="960" height="534" fill="#FFFFFF"/>
+    <rect x="16" y="22" width="928" height="500" rx="14" fill="#F6F8FA" stroke="#D0D7DE"/>
+    <circle cx="40" cy="46" r="6" fill="#FF5F57"/>
+    <circle cx="60" cy="46" r="6" fill="#FEBC2E"/>
+    <circle cx="80" cy="46" r="6" fill="#28C840"/>
+    <text x="480" y="51" text-anchor="middle" fill="#59636E" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">rtc run · fixtures/sample-repo · offline</text>
+    <g>
+        <text x="28" y="78" fill="#047857" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">$ npx rtc run fixtures/sample-repo --out .rules-to-checks --offline</text>
+        <rect x="700" y="64" width="9" height="16" fill="#047857">
+            <animate attributeName="opacity" values="1;0.15;1" dur="1.1s" repeatCount="indefinite"/>
+          </rect>
+      </g><g>
+        <text x="28" y="126" fill="#1F2328" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16"># rules-to-checks report</text>
+        
+      </g><g>
+        <text x="28" y="150" fill="#59636E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">Target: fixtures/sample-repo</text>
+        
+      </g><g>
+        <text x="28" y="174" fill="#59636E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">Instruction files: 6    Rules: 18    Classifier: heuristic</text>
+        
+      </g><g>
+        <text x="28" y="222" fill="#6D28D9" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">codebase-shape      2     11.1%</text>
+        
+      </g><g>
+        <text x="28" y="246" fill="#0369A1" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">static-analysis     9     50.0%</text>
+        
+      </g><g>
+        <text x="28" y="270" fill="#047857" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">tests               1      5.6%</text>
+        
+      </g><g>
+        <text x="28" y="294" fill="#B45309" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">runtime             2     11.1%</text>
+        
+      </g><g>
+        <text x="28" y="318" fill="#BE123C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">judgment            4     22.2%</text>
+        
+      </g><g>
+        <text x="28" y="366" fill="#047857" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">Enforced by a check    13    72.2%</text>
+        
+      </g><g>
+        <text x="28" y="390" fill="#BE123C" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">Still a prompt          4    22.2%</text>
+        
+      </g><g>
+        <text x="28" y="414" fill="#64748B" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">Not mechanized          1     5.6%</text>
+        
+      </g><g>
+        <text x="28" y="462" fill="#CF222E" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">13/13 failing examples were rejected.</text>
+        
+      </g><g>
+        <text x="28" y="486" fill="#047857" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">Clean sample: passed.</text>
+        
+      </g>
+</svg>
